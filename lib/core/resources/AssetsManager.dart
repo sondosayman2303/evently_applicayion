@@ -13,5 +13,10 @@ abstract final class AssetsManager{
   static const String forgetPass = "assets/images/forgetpass.png";
   static const String female = "assets/images/female.svg";
   static const String male = "assets/images/male.svg";
-  static const String name = "assets/images/my_name.png";
+  static const String name = "assets/images/logo_2_S.png";
+  static const String mobile = "assets/images/mobile.png";
+  static const String plans = "assets/images/plans.png";
+  static const String connection = "assets/images/connection.png";
+  static const String backIcon = "assets/images/back_icon.png";
+  static const String nextIcon = "assets/images/next_icon.png";
 }

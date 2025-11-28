@@ -1,9 +1,26 @@
+import 'package:assignment/core/resources/AppStyle.dart';
 import 'package:assignment/core/resources/RoutesManager.dart';
+import 'package:assignment/ui/login/screens/login_screen.dart';
+import 'package:assignment/ui/onBoarding/screens/onboarding_screen.dart';
 import 'package:assignment/ui/splash/screen/splash_screen.dart';
+import 'package:assignment/ui/start/screen/start_screen.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'core/cache/prefs_manager.dart';
 
-void main() {
-  runApp(const MyApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await EasyLocalization.ensureInitialized();
+  await PrefsManager.init();
+  runApp(EasyLocalization(
+      supportedLocales: [
+        Locale('en'),
+        Locale('ar'),
+      ],
+      path: 'assets/translations',
+      fallbackLocale: Locale('en'),
+      startLocale: Locale("en"),
+      child: const MyApp()));
 }
 
 class MyApp extends StatelessWidget {
@@ -13,29 +30,20 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      localizationsDelegates: context.localizationDelegates,
+      supportedLocales: context.supportedLocales,
+      locale: context.locale,
       title: 'Flutter Demo',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
+      theme:AppStyle.lightTheme,
+      darkTheme: AppStyle.darkTheme   ,
+      themeMode: ThemeMode.dark,
       initialRoute:RoutesManager.splash ,
       routes: {
-        RoutesManager.splash:(_)=>SplashScreen()
+        RoutesManager.splash:(_)=>SplashScreen(),
+        RoutesManager.start:(_)=>StartScreen(),
+        RoutesManager.onboarding:(_)=>onBoardingScreen(),
+        RoutesManager.login:(_)=>loginScreen(),
       },
     );
   }

@@ -65,9 +65,9 @@ class AppStyle{
       ),
       textTheme: TextTheme(
           bodyMedium: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w500,
-              color: ColorsManager.darkTextColor
+            fontSize: 16,
+            fontWeight: FontWeight.w500,
+            color: ColorsManager.darkTextColor,
           ),
           titleMedium: TextStyle(
               color: Color(0xffF4EBDC),
